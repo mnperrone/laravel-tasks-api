@@ -35,9 +35,18 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->timestamps();
 
+            // Índices simples
             $table->index('user_id');
             $table->index('is_completed');
             $table->index('priority');
+            
+            // Índices compuestos para optimizar consultas filtradas y paginadas
+            $table->index(['user_id', 'is_completed']);
+            $table->index(['user_id', 'priority']);
+            $table->index(['user_id', 'created_at']);
+            $table->index(['user_id', 'is_completed', 'created_at']);
+            $table->index(['user_id', 'priority', 'created_at']);
+            
             // Ensure uniqueness per user for a given title so we can safely upsert
             $table->unique(['user_id', 'title']);
         });

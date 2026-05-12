@@ -64,6 +64,13 @@ class Task extends Model
     ];
 
     /**
+     * Relaciones eager-loaded por defecto para evitar el problema N+1.
+     *
+     * @var array<int, string>
+     */
+    protected $with = ['user'];
+
+    /**
      * Hook de arranque para generar el UUID automáticamente al crear.
      */
     protected static function booted(): void
