@@ -23,7 +23,7 @@ class TaskRepository
      */
     public function getAll(?int $userId = null, ?bool $isCompleted = null): Collection
     {
-        $query = Task::with('user');
+        $query = Task::query();
 
         if ($userId !== null) {
             $query->where('user_id', $userId);
@@ -45,7 +45,7 @@ class TaskRepository
      */
     public function paginate(int $perPage = 15, ?int $userId = null, array $filters = [], int $page = 1): LengthAwarePaginator
     {
-        $query = Task::with('user');
+        $query = Task::query();
 
         if ($userId !== null) {
             $query->where('user_id', $userId);
@@ -76,7 +76,7 @@ class TaskRepository
      */
     public function find(string $id): ?Task
     {
-        return Task::with('user')->find($id);
+        return Task::find($id);
     }
 
     /**
@@ -88,7 +88,7 @@ class TaskRepository
      */
     public function findOrFail(string $id): Task
     {
-        return Task::with('user')->findOrFail($id);
+        return Task::findOrFail($id);
     }
 
     /**

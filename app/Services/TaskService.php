@@ -244,7 +244,7 @@ class TaskService
      */
     protected function cacheTtl(): int
     {
-        return 600; // 10 minutos
+        return 300; // 5 minutos
     }
 
     /**

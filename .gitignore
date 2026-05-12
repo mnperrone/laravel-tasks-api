@@ -1,36 +1,46 @@
-/.phpunit.cache
-/node_modules
-/public/build
-/public/hot
-/public/storage
-/storage/*.key
-/storage/pail
-/vendor
+```
+# Compiled and build artifacts
+*.pyc
+__pycache__/
+*.o
+*.obj
+*.class
+*.exe
+*.dll
+*.so
+*.a
+*.out
+
+# Dependencies
+vendor/
+node_modules/
 .env
-.env.backup
-.bak
-laravel
-*.sqlite
-.env.production
-.phpactor.json
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
-/auth.json
-/.fleet
-/.idea
-/.nova
-/.vscode
-/.zed
+.env.local
+.env.*
 
-# Windows Zone identifier
-*Zone.Identifier
-*.Zone.Identifier
-*.zone.identifier
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*.swo
 
-# Windows Zone identifier
-*Zone.Identifier
-*.Zone.Identifier
-*.zone.identifier
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Build directories
+dist/
+build/
+target/
+```
